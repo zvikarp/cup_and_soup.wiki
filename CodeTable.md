@@ -12,7 +12,7 @@
 
 #### [g] General
 
-General codes can be *changed* to other code with a `-` . For example, if there is a "error connecting to network" (`ge1`) in a "Money Transfer Request" (`b`), the changed code would be `b-ge1`.
+General codes can be *changed* to another code collection with a `-` . For example, if there is a "error connecting to network" (`ge1`) in a "Money Transfer Request" (`b`), the changed code would be `b-ge1`.
 
 | Code | Meaning                             | Type    | Sender     | Can Occur In |
 | ---- | ----------------------------------- | ------- | ---------- | ------------ |
@@ -21,33 +21,35 @@ General codes can be *changed* to other code with a `-` . For example, if there 
 | ge1  | Error connecting to network         | Error   | App        | [b, m, c]    |
 | ge2  | Error connecting to server          | Error   | App        | [b, m, c]    |
 | ge3  | The request use-by date has expierd | Error   | Server     | [b, m, c]    |
-| ge3  | Can not sign in with user id        | Error   | App        | [b, m, c]    |
+| ge4  | Can not sign in with user id        | Error   | App        | [b, m, c]    |
 
 #### [b] Buy Item Request
 
 | Code | Meaning                                                 | Type  | Sender |
 | ---- | ------------------------------------------------------- | ----- | ------ |
-| be0  | The item is out of stock                                | Error | Server |
-| be1  | The customer doesn't have enough money to buy this item | Error | Server |
-| be2  | The item doesn't exist                                  | Error | Server |
+| b-e0 | The item is out of stock                                | Error | Server |
+| b-e1 | The customer doesn't have enough money to buy this item | Error | Server |
+| b-e2 | The item doesn't exist                                  | Error | Server |
 
 #### [m] Money Transfer Request
 
 | Code | Meaning                                    | Type  | Sender |
 | ---- | ------------------------------------------ | ----- | ------ |
-| me0  | The code doesn't exist                     | Error | Server |
-| me1  | The code was used once by customer already | Error | Server |
+| m-e0 | The code doesn't exist                     | Error | Server |
+| m-e1 | The code was used once by customer already | Error | Server |
+| m-e2 | The code has expired                       | Error | Server |
 
 #### [c] Credit Update Request
 
 | Code | Meaning                                    | Type  | Sender |
 | ---- | ------------------------------------------ | ----- | ------ |
-| ce0  | The code doesn't exist                     | Error | Server |
-| ce1  | The code was used once by customer already | Error | Server |
+| c-e0 | The code doesn't exist                     | Error | Server |
+| c-e1 | The code was used once by customer already | Error | Server |
+| c-e2 | The code has expired                       | Error | Server |
 
 #### [s] Scanner
 
-| Code | Meaning                               | Type  | Sender |
-| ---- | ------------------------------------- | ----- | ------ |
-| se0  | The scanned barcode can be recognized | Error | Server |
-| se1  | User doesn't let camera permissions   | Error | Server |
+| Code | Meaning                                 | Type  | Sender |
+| ---- | --------------------------------------- | ----- | ------ |
+| s-e0 | The scanned barcode can't be recognized | Error | Server |
+| s-e1 | User doesn't let camera permissions     | Error | Server |
