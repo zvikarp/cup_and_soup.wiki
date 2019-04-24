@@ -44,8 +44,7 @@ General codes can be *changed* to another code collection with a `-` . For examp
 | Code | Meaning                                    | Type  | Sender |
 | ---- | ------------------------------------------ | ----- | ------ |
 | c-e0 | The code doesn't exist                     | Error | Server |
-| c-e1 | The code was used once by customer already | Error | Server |
-| c-e2 | The code has expired                       | Error | Server |
+| c-e1 | The code has expired                       | Error | Server |
 
 #### [s] Scanner
 
