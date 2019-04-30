@@ -5,6 +5,7 @@
 - [g] General - Codes that can appear in different situations or within a other collection (that is listed in the "Can Occur In" tab.
 - [b] Buy Item Request - Codes that can appear after user tries buying a item.
 - [m] Money Transfer Request - Codes that can appear after user tries receiving money via a barcode.
+- [d] Discount Request - Codes that can appear after user tries getting a  via a barcode.
 - [c] Credit Update Request - Codes that can appear after user tries updating his credit via a barcode.
 - [s] Scanner - Code that might appear while trying to use the scanner.
 
@@ -16,12 +17,12 @@ General codes can be *changed* to another code collection with a `-` . For examp
 
 | Code | Meaning                             | Type    | Sender     | Can Occur In |
 | ---- | ----------------------------------- | ------- | ---------- | ------------ |
-| gs0  | Operation success                   | Success | Server     | [b, m, c]    |
-| ge0  | An unknown error occured            | Error   | Server/App | [b, m, c, s] |
-| ge1  | Error connecting to network         | Error   | App        | [b, m, c]    |
-| ge2  | Error connecting to server          | Error   | App        | [b, m, c]    |
-| ge3  | The request use-by date has expierd | Error   | Server     | [b, m, c]    |
-| ge4  | Can not sign in with user id        | Error   | App        | [b, m, c]    |
+| gs0  | Operation success                   | Success | Server     | [b, m, d, c]    |
+| ge0  | An unknown error occured            | Error   | Server/App | [b, m, d, c, s] |
+| ge1  | Error connecting to network         | Error   | App        | [b, m, d, c]    |
+| ge2  | Error connecting to server          | Error   | App        | [b, m, d, c]    |
+| ge3  | The request use-by date has expierd | Error   | Server     | [b, m, d, c]    |
+| ge4  | Can not sign in with user id        | Error   | App        | [b, m, d, c]    |
 
 #### [b] Buy Item Request
 
@@ -38,6 +39,14 @@ General codes can be *changed* to another code collection with a `-` . For examp
 | m-e0 | The code doesn't exist                     | Error | Server |
 | m-e1 | The code was used once by customer already | Error | Server |
 | m-e2 | The code has expired                       | Error | Server |
+
+#### [d] Discount Request
+
+| Code | Meaning                                    | Type  | Sender |
+| ---- | ------------------------------------------ | ----- | ------ |
+| d-e0 | The code doesn't exist                     | Error | Server |
+| d-e1 | The code was used once by customer already | Error | Server |
+| d-e2 | The code has expired                       | Error | Server |
 
 #### [c] Credit Update Request
 
